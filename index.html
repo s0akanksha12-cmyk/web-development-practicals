@@ -1,68 +1,48 @@
-```html
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My College Website</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            background-color: lightblue;
-            margin: 20px;
-        }
-
-        h1 {
-            color: darkblue;
-            text-align: center;
-        }
-
-        h2 {
-            color: darkred;
-        }
-
-        p {
-            font-size: 18px;
-        }
-
-        .box {
-            background-color: white;
-            padding: 20px;
-            border: 2px solid blue;
-        }
-
-        ul {
-            color: green;
-        }
-    </style>
+    <title>JavaScript Calculator</title>
 </head>
-
 <body>
 
-    <h1>Welcome to My College</h1>
+    <h1>Simple Calculator</h1>
 
-    <div class="box">
-        <h2>About Our College</h2>
+    <input type="number" id="num1" placeholder="Enter first number">
+    <br><br>
 
-        <p>
-            Our college provides quality education
-            and helps students build their careers.
-        </p>
+    <input type="number" id="num2" placeholder="Enter second number">
+    <br><br>
 
-        <h2>Courses Offered</h2>
+    <button onclick="calculate('+')">Addition (+)</button>
+    <button onclick="calculate('-')">Subtraction (-)</button>
+    <button onclick="calculate('*')">Multiplication (*)</button>
+    <button onclick="calculate('/')">Division (/)</button>
 
-        <ul>
-            <li>B.Tech CSE</li>
-            <li>BCA</li>
-            <li>MBA</li>
-        </ul>
+    <h2 id="result">Result: </h2>
 
-        <h2>Facilities</h2>
+    <script>
+        function calculate(operator) {
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+            let result;
 
-        <p>
-            Library, Computer Labs, Sports and Canteen.
-        </p>
-    </div>
+            if (operator === '+') {
+                result = a + b;
+            }
+            else if (operator === '-') {
+                result = a - b;
+            }
+            else if (operator === '*') {
+                result = a * b;
+            }
+            else if (operator === '/') {
+                result = b !== 0 ? a / b : "Cannot divide by zero";
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + result;
+        }
+    </script>
 
 </body>
 </html>
-```
